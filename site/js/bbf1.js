@@ -1,4 +1,4 @@
-// WarHeatMap Beam: Beam Bulletin Format v1 (BBF1) packer and safety guard. v0.2
+// WarHeatMap Beam: Beam Bulletin Format v1 (BBF1) packer and safety guard. v0.2.1 (Max PASS + imperative-start fix)
 // Pure functions, no network, no LLM. The model may PROPOSE wording; this code DISPOSES.
 // v0.2 (Dec 25 2026): hardened after Max Headroom's fuzz (FAIL 15/15 on v0.1) and Calliope's "St." finding.
 // Plan: WARHEATMAP_BEAM_PLAN_v3.0_FINAL_20261225.md sections 4.2, 4.3, 5.
@@ -107,9 +107,11 @@ const NAMED_RULES = [
 ];
 const MOVEMENT = /\b(?:convoy|columns? of|troops? (?:are|were|is|was) (?:at|near|moving|massing)|positions? (?:at|near)|battalion|brigade|regiment|moving toward|advancing (?:on|toward|towards)|heading (?:to|toward|towards)|deploying|deployed to|massing near)\b/i;
 const ADVICE = /\b(?:evacuate|evacuation ordered for you|take shelter|shelter now|seek shelter|shelter advised|go to|head to|move to|get to|stay (?:inside|indoors|home|away)|keep away|hide|leave (?:the|your|now|immediately)|advised|urged to|recommended to)\b/i;
+// Max re-check (Dec 25, 959fef38): any sentence that STARTS with an imperative verb is advice.
+const IMPERATIVE_START = /(?:^|[:.!?;]\s+)(?:take (?:cover|shelter)|go|move|get (?:down|inside|out|in|away)|stay|run|flee|close|head|leave|hide|evacuate|shelter|keep|lock|turn off|switch off)\b/i;
 const ADDRESSED = /\b(?:you|your|residents|people|civilians|everyone|families|locals)\b[^.]{0,40}\b(?:must|should|need to|avoid|do not|don't)\b|\b(?:must|should|avoid|do not|don't)\b[^.]{0,25}\b(?:you|your|residents|people|civilians|everyone|families|locals)\b|(?:^|[:.!?]\s+)(?:avoid|do not|don't|never)\b/i;
 
-function contentReasons(s) {
+export function contentReasons(s) {
   const r = [];
   if (LOCATION_RULES.some(re => re.test(s))) r.push("removed exact location (coordinates or distance)");
   if (NAMED_RULES.some(re => re.test(s))) r.push("removed exact location (place or object finer than region)");
@@ -151,7 +153,7 @@ export function guard(event, line, ctx = {}) {
   }
   reasons.push(...contentReasons(s));
   const rest = stripVerifiedQuotes(s, event);
-  if (ADVICE.test(rest) || ADDRESSED.test(rest)) reasons.push("safety advice must be a recorded official quote");
+  if (ADVICE.test(rest) || ADDRESSED.test(rest) || IMPERATIVE_START.test(rest)) reasons.push("safety advice must be a recorded official quote");
   if (/^X1 /.test(s)) reasons.push("peer marker on a Beam bulletin");
   return { pass: reasons.length === 0, reasons: [...new Set(reasons)] };
 }
@@ -176,7 +178,7 @@ export function guardPeer(line) {
   if (!/^X1 /.test(s) || !/\| V0$/.test(s)) reasons.push("peer line must start X1 and end | V0");
   if (/\b(verified|warheatmap|beam)\b/i.test(s)) reasons.push("peer line carries Beam trust words");
   reasons.push(...contentReasons(s));
-  if (ADVICE.test(s) || ADDRESSED.test(s)) reasons.push("peer lines may not carry safety advice");
+  if (ADVICE.test(s) || ADDRESSED.test(s) || IMPERATIVE_START.test(s.replace(/^X1 [^:]*:\s*/, ""))) reasons.push("peer lines may not carry safety advice");
   return { pass: reasons.length === 0, reasons: [...new Set(reasons)] };
 }
 
