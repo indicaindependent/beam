@@ -1,9 +1,10 @@
+import { handleRouter } from "./router.js";
 // WarHeatMap Beam: static site + the read-only /beam/v1 data route (no secrets, public data only).
 // Design graded by Max Headroom (4bc1ed2c, APPROVE-WITH-CHANGES, all 7 changes applied).
 // Reads warheatmap's public Event table (anonymous read; this worker holds NO token).
 import { contentReasons, charReasons, shortId, normalize } from "../site/js/bbf1.js";
 
-const UPSTREAM = "https://app.base44.com/api/apps/69a98e80dfb929a404aaf775/entities/Event";
+const UPSTREAM = "https://base44.app/api/apps/69a98e80dfb929a404aaf775/functions/publicEvents"; // Dec 25 2026 option C: verified-only, 3h-delayed, 9-field server feed
 const MIN_AGE_MS = 3 * 3600 * 1000;
 const SCAN = 400;                 // newest rows scanned per upstream read
 const MAX_LIMIT = 25;
@@ -31,7 +32,8 @@ function round5(iso) { const d = new Date(iso); if (isNaN(d)) return null; d.set
 export function publicEvent(r, now = Date.now()) {
   if (!r || !r.id || r.verified !== true || r.excluded === true || r.marked_for_deletion === true || r.merged_into) return null;
   const t = Date.parse(r.event_date || r.published_at || "");
-  if (!isFinite(t) || now - t < MIN_AGE_MS) return null;
+  const tp = Date.parse(r.published_at || ""), tAge = Math.max(isFinite(t) ? t : -Infinity, isFinite(tp) ? tp : -Infinity); // Max d): age from max(event_date, published_at)
+  if (!isFinite(t) || !isFinite(tAge) || now - tAge < MIN_AGE_MS) return null;
   const country = String(r.country || "").slice(0, 60);
   let region = String(r.region || "").slice(0, 60);
   if (!region || /^(unspecified|unknown)$/i.test(region) || /multiple|various|several/i.test(region) || flagged(region)) region = country;
@@ -44,17 +46,19 @@ export function publicEvent(r, now = Date.now()) {
 
 async function upstream(ctx) {
   const cache = caches.default;
-  const key = new Request("https://beam-cache.internal/events-scan-v1");
+  const key = new Request("https://beam-cache.internal/events-verified-v2");
   let res = await cache.match(key);
   if (!res) {
-    const r = await fetch(`${UPSTREAM}?limit=${SCAN}&sort=-event_date`, { headers: { "User-Agent": "warheatmap-beam/1.0", accept: "application/json" } });
+    const r = await fetch(`${UPSTREAM}?action=verified&limit=100`, { headers: { "User-Agent": "warheatmap-beam/1.0", accept: "application/json" } });
     if (!r.ok) throw new Error("upstream " + r.status);
     const body = await r.text();
     res = new Response(body, { headers: { "Cache-Control": "public, max-age=60", "Content-Type": "application/json" } });
     ctx.waitUntil(cache.put(key, res.clone()));
   }
-  const rows = await res.json();
-  return Array.isArray(rows) ? rows : [];
+  const body = await res.json();
+  const rows = Array.isArray(body) ? body : (body && Array.isArray(body.items) ? body.items : []);
+  // The feed is verified-only by construction and omits the flag; publicEvent() still re-checks everything else.
+  return rows.map(r => ({ ...r, verified: true }));
 }
 
 export async function handleBeam(req, ctx, now = Date.now(), fetchRows = upstream) {
@@ -116,6 +120,12 @@ export default {
         if (limited) return new Response(JSON.stringify({ error: "too many requests, try again in a minute" }), { status: 429, headers: { ...HDR, "Retry-After": "60", "Cache-Control": "no-store" } });
       }
       return handleBeam(req, ctx);
+    }
+    if (url.pathname.startsWith("/router/v1/")) {
+      // No-key demo desk (router.js). Same per-IP backstop, 20 requests a minute.
+      if (req.method === "POST" && await overLimit("router|" + (req.headers.get("CF-Connecting-IP") || "anon"), ctx, 20))
+        return new Response("The demo desk is busy. Wait a minute, or add your own AI key in settings.", { status: 429, headers: { "Content-Type": "text/plain", "Retry-After": "60", "Access-Control-Allow-Origin": "*" } });
+      return handleRouter(req);
     }
     return env.ASSETS.fetch(req);
   },
