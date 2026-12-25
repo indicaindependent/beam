@@ -118,3 +118,17 @@ test("Max 6b2ea881: generic plurals and article-less heads still pass", () => {
   passes("Hospitals damaged in overnight strikes");
   passes("A hospital damaged in overnight strikes");
 });
+
+// Max c98e6089 SHOULDs: more military subjects and motion verbs; these/those + plural object.
+test("Max c98e6089: paratroopers, drone teams and warships moving are blocked", () => {
+  blocked("Paratroopers dropped behind the line", "movement");
+  blocked("Drone teams relocated to the ridge", "movement");
+  blocked("Warships sailing toward the coast", "movement");
+});
+test("Max c98e6089: these/those plus a plural site is blocked", () => {
+  blocked("Strike on these railway stations", "exact location");
+});
+test("Max c98e6089: aid and talk lines still pass", () => {
+  passes("Aid trucks crossing into Gaza");
+  passes("Talks on troop withdrawal resume");
+});
