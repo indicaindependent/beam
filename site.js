@@ -1,7 +1,6 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
-// TODO: import the class the page script exports, which reviewDetails() below uses.
 // Use the URL index.html loads it from; on a site with several modules, the module that
 // keeps the page object. Delete the import if reviewDetails() does not need it, as in
 // live URL mode.
@@ -18,7 +17,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "TODO: one or two plain sentences, such as: I can check sizes and prices, and place an order for you.";
+  static GREETING = "I can pick verified events, write short radio bulletins in plain words, explain anything the safety check blocks, and send a bulletin when you approve it.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -26,11 +25,11 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    "<irreversible_action>": {
-      title: "TODO: a question, such as: Place this order?",
-      sentence: "TODO: one plain sentence, such as: We will place this order for the items below.",
-      confirm: "TODO: what the button does, such as: Place the order",
-      decline: "TODO: such as: Don't order",
+    "send_bulletin": {
+      title: "Send this on the radio?",
+      sentence: "This bulletin goes out on channel #beam. Anyone in range can hear it, and it can't be taken back.",
+      confirm: "Send on the air",
+      decline: "Don't send",
     },
   };
 
@@ -215,20 +214,17 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    // TODO: return details for each irreversible action, for example:
-    // if (action === "<irreversible_action>") {
-    //   const check = App.page.checkOrder(args);
-    //   if (!check.ok) {
-    //     return {refusal: check.reason};
-    //   }
-    //   return {
-    //     "Items": check.items,
-    //     "Total": check.total,
-    //     "Name": args.name,
-    //   };
-    // }
+    if (action === "send_bulletin") {
+      const d = App.page.drafts.find((x) => x.id === args.draftId);
+      if (!d) return { refusal: "That draft is not on this page." };
+      if (!d.pass) return { refusal: "The safety check blocked this bulletin: " + d.reasons.join("; ") };
+      if (d.line !== args.expectedLine) return { refusal: "The bulletin changed since it was read. Ask again." };
+      const a = App.page.mesh.budget();
+      return { "Exact words on the air": d.line, "Size": d.bytes + " of 140 bytes", "Channel": "#beam (open, anyone in range)", "Radio": App.page.radio.mode + " · " + a.label };
+    }
     return {};
   }
+
 
   /**
    * Open the confirmation dialog: a question, a plain sentence, the readable details,

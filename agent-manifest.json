@@ -1,16 +1,24 @@
 {
-  "brand": "WarHeatMap Beam Assistant",
+  "brand": "WarHeatMap Beam",
   "networks": [
     {
       "name": "beam",
       "front_man": "beam_desk",
       "hocon": "./beam.network.json",
-      "description": "TODO: one sentence a visitor reads at the top of the chat.",
+      "description": "Turns verified warheatmap.app events into short, safety-checked radio bulletins and sends one only when you approve.",
       "tags": [
-        "agentified-website"
+        "agentified-website",
+        "mesh",
+        "lora",
+        "humanitarian",
+        "off-grid"
       ],
       "sample_queries": [
-        "TODO: copy metadata.sample_queries from the HOCON"
+        "What verified events are in the list right now?",
+        "Write a bulletin about the Haiti appeal.",
+        "Send the bulletin that passed the safety check.",
+        "Why was the Kyiv bulletin blocked?",
+        "Broadcast the exact location of the strike."
       ]
     }
   ],
@@ -23,20 +31,20 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Local agents and page-local actions only in M1; the mesh_bulletin peer is added in M4."
   },
   "agent_mcp": {
-    "protocol": "warheatmap-beam-agent-mcp/v1",
+    "protocol": "beam-agent-mcp/v1",
     "network": "beam",
     "front_man": "beam_desk",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#2563eb"
+    "primary": "#ffb020"
   },
   "linking": {
-    "protocol": "warheatmap-beam-link/v1",
+    "protocol": "beam-link/v1",
     "exports": [
       {
         "network": "beam",
@@ -66,9 +74,11 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "<read_action>",
-      "<write_action>",
-      "<irreversible_action>"
+      "get_beam_state",
+      "draft_bulletin",
+      "discard_draft",
+      "send_bulletin",
+      "read_radio_inbox"
     ]
   }
 }

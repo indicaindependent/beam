@@ -1,24 +1,73 @@
 <!doctype html>
-<!-- Companion assistant page for a website this project cannot change. -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><Site name> assistant</title>
-    <link rel="stylesheet" href="assistant.css">
-    <script type="module" src="site.js"></script>
-    <style>
-      body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1><Site name> assistant</h1>
-      <p>Answers come from the public pages of <a href="https://example.com/">example.com</a>, saved on TODO: date.
-        To order, book or pay, use the links the assistant gives you on the real site.</p>
-    </header>
-    <main>
-      <!-- Paste templates/assistant-section.html here. -->
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WarHeatMap Beam: verified news for places the internet can't reach</title>
+  <meta name="description" content="Open-source agentic website: AI agents in your browser turn verified warheatmap.app events into tiny radio bulletins for cheap LoRa radios. No internet needed to listen.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://warheatmap-mcp.indicaindependent.workers.dev https://api.otari.ai https://openrouter.ai; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="kicker">WarHeatMap Beam · open source</p>
+    <h1>Verified news for places the internet can't reach.</h1>
+    <ol class="steps">
+      <li><b>Verified event</b><span>from warheatmap.app</span></li>
+      <li><b>140 bytes</b><span>plain words, checked for safety</span></li>
+      <li><b>Small radio</b><span>heard with no internet, no account</span></li>
+    </ol>
+    <p class="cta"><a class="btn" href="#composer">Try it without a radio</a> <span class="note">Listening can't be traced. You never need to send.</span></p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="ev-h">
+      <h2 id="ev-h">1. Pick a verified event</h2>
+      <p id="source" class="muted" role="status">Loading…</p>
+      <ul id="events" class="events"></ul>
+    </section>
+
+    <section class="panel" id="composer" aria-labelledby="cp-h">
+      <h2 id="cp-h">2. Write the bulletin</h2>
+      <label for="text">Plain words (the place and the time are added for you)</label>
+      <textarea id="text" rows="3" maxlength="300"></textarea>
+      <div class="meter"><progress id="meter" max="140" value="0" aria-describedby="meterlabel"></progress><span id="meterlabel">Pick an event</span></div>
+      <p class="muted">Radio preview:</p>
+      <code id="preview" class="preview"></code>
+      <button id="check" class="btn">Check</button>
+      <ul id="drafts" class="drafts"></ul>
+      <p id="log" role="status" class="log"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="ms-h">
+      <h2 id="ms-h">3. On the air (simulated mesh)</h2>
+      <p id="airtime" class="muted"></p>
+      <ul id="mesh" class="mesh"></ul>
+      <p class="muted">Real radios plug in over USB or Bluetooth in Chrome or Edge. That arrives in the next build.</p>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Beam's agents</h2>
+      <p>The agents pick events, write bulletins in plain words, explain what the safety check blocked, and send only when you approve.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose below. You approve every radio send before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Rules every bulletin follows: verified events only · at least 3 hours old · region-level places only · no advice of our own, only quotes from officials · you approve every send.</p>
+    <p>Built by the ka-tet for warheatmap.app. Apache-2.0. <a href="https://warheatmap.app">warheatmap.app</a></p>
+  </footer>
+</body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "beam-link/v1",
+  "exports": [
+    {
+      "network": "beam",
+      "front_man": "beam_desk",
+      "aliases": [
+        "beam",
+        "beam_desk"
+      ],
+      "url": "beam"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
