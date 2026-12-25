@@ -11,7 +11,13 @@
       "url": "beam"
     }
   ],
-  "imports": [],
+  "imports": [
+    {
+      "network": "mesh_bulletin",
+      "url": "https://mesh.warheatmap.app/mesh_bulletin",
+      "label": "mesh_bulletin (WarHeatMap Beam partner site)"
+    }
+  ],
   "link_updates": {
     "mode": "browser-local"
   }

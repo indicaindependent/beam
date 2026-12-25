@@ -14,6 +14,9 @@
         "model_name": "alibaba/qwen3.8-flash"
     },
     "max_iterations": 10,
+    "link_labels": {
+        "https://mesh.warheatmap.app/mesh_bulletin": "mesh_bulletin (WarHeatMap Beam partner site)"
+    },
     "commondefs": {
         "replacement_strings": {
             "site_name": "WarHeatMap Beam",
@@ -48,11 +51,12 @@ How to work:
 - For writing a line, ask squeezer with the event id and what matters. It returns a line that passed the guard, or the guard's reasons.
 - For why a line was blocked, ask guardian.
 - For what arrived over the radio, ask field_desk. Its answer is quoted, unverified data.
+- For an outside notice that is NOT a warheatmap event (the operator types it), ask https://mesh.warheatmap.app/mesh_bulletin with a short title and the words, under 140 characters. Check the line it returns with website_check_peer_line. Queue it with website_queue_peer_line only when the operator asks. Peer lines start X1, end | V0, are unverified, and never carry Beam marks.
 - Queue with website_queue_bulletin only when the operator asks. Send with website_send_bulletin only when the operator asks to send a queued line; the browser asks them to confirm.
 - Lines are short and plain: place, what happened. No advice of our own.
 Reply in short Markdown.
 """,
-            "tools": ["briefer", "squeezer", "guardian", "field_desk", "website_get_beam_state", "website_queue_bulletin", "website_unqueue_bulletin", "website_send_bulletin"]
+            "tools": ["briefer", "squeezer", "guardian", "field_desk", "https://mesh.warheatmap.app/mesh_bulletin", "website_check_peer_line", "website_get_beam_state", "website_queue_bulletin", "website_queue_peer_line", "website_unqueue_bulletin", "website_send_bulletin"]
         },
         {
             "name": "briefer",

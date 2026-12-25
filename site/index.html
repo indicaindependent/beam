@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="script.js"></script>
+  <script type="module" src="js/guards-panel.js"></script>
+  <script type="module" src="js/radio-ui.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -76,8 +78,9 @@
 
     <section class="radio" id="radio" aria-labelledby="radio-h">
       <h2 id="radio-h">I have a radio</h2>
-      <p>Plug a MeshCore radio into this computer, or pair it by Bluetooth. Works in Chrome or Edge. Every send needs your OK.</p>
-      <button type="button" class="btn" id="radio-connect" disabled title="Arrives in milestone 3">Connect radio (coming soon)</button>
+      <p>Plug a MeshCore radio into this computer with a USB cable. Works in Chrome or Edge on a computer. Every send needs your OK. Beam only sends text on the #beam channel; it never changes your radio's settings, keys or position.</p>
+      <button type="button" class="btn" id="radio-connect">Connect radio by USB</button>
+      <p id="radio-status" role="status" aria-live="polite"></p>
     </section>
 
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
@@ -93,6 +96,13 @@
         </div>
         <div data-ns-slot="settings"></div>
       </div>
+    </section>
+
+    <section class="guards" id="guards" aria-labelledby="guards-h">
+      <h2 id="guards-h">Show me the guards</h2>
+      <p>Press the button to throw attack lines at the real checks in this page. Every row runs live code: the same checks the agents and the send button go through.</p>
+      <button class="btn primary" type="button" id="guards-run">Run the guards</button>
+      <div id="guards-out" aria-live="polite"></div>
     </section>
 
     <section class="judges" aria-labelledby="judges-h">

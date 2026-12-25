@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listen safely | WarHeatMap Beam</title>
+  <meta name="description" content="You never need to send. How to listen to WarHeatMap Beam safely and check a message with its four-letter code.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="wordmark" href="../">WarHeatMap Beam</a>
+    <nav aria-label="Main">
+      <a href="../#how">How it works</a>
+      <a href="get-a-radio.html">Get a radio</a>
+      <a href="listen-safely.html">Listen safely</a>
+      <a href="card.html">Printable card</a>
+      <a href="https://github.com/indicaindependent/beam">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="guide">
+    <h1>Listen safely</h1>
+    <p class="rule1">You never need to send. Listening can't be traced.</p>
+    <p>Beam only sends. Your radio only listens.<br>Keep sending turned off unless you choose otherwise.</p>
+
+    <h2>Know what you are reading</h2>
+    <ul class="plain">
+      <li>Each message names a region, not a street.</li>
+      <li>Each message is at least three hours old.</li>
+      <li>Advice is always a quote from officials, with their name.</li>
+      <li>We never write our own advice.</li>
+    </ul>
+
+    <h2 id="check">Check a message</h2>
+    <p>Every Beam message ends with a four-letter code.<br>When you are back online, type the code here.<br>No code means it did not come from Beam.</p>
+    <form class="check" id="check-form" autocomplete="off">
+      <label for="code">Four-letter code</label>
+      <div class="row"><input id="code" name="code" inputmode="text" maxlength="4" pattern="[A-Za-z0-9]{4}" required spellcheck="false" autocapitalize="characters"><button class="btn primary" type="submit">Check</button></div>
+      <p id="check-out" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Your safety comes first</h2>
+    <ul class="plain">
+      <li>In some places, owning a radio is dangerous.</li>
+      <li>Hide it when you are not using it.</li>
+      <li>If in doubt, do not carry one.</li>
+    </ul>
+
+    <h2>Help someone else listen</h2>
+    <p>Print the <a href="card.html">one-page card</a> and give it to them.<br>Set up their radio while you both have internet.</p>
+    <script src="check.js" defer></script>
+  </main>
+  <footer class="gfoot"><p>WarHeatMap Beam is open source. Events come from <a href="https://warheatmap.app">warheatmap.app</a>: verified, region level, at least three hours old.</p></footer>
+</body>
+</html>

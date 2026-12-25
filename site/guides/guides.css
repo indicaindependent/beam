@@ -1,0 +1,15 @@
+.guide{max-width:46rem}
+.guide .lead{font-size:1.15rem;color:var(--muted)}
+.rule1{font-size:1.25rem;font-weight:700;border:2px solid var(--teal);border-radius:10px;padding:.9rem 1.1rem;margin:1.2rem 0}
+.radios{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1rem 0}
+.radio-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.radio-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.radio-card h3{font-size:1.1rem;margin:.7rem 0 .2rem}
+.badge{display:inline-block;font-size:.8rem;padding:.1rem .55rem;border-radius:99px;border:1px solid var(--amber);color:var(--amber);margin:.2rem 0}
+.steps li,.plain li{margin:.35rem 0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+.check .row{display:flex;gap:.6rem;margin-top:.4rem}
+.check input{font:inherit;font-size:1.4rem;letter-spacing:.3em;text-transform:uppercase;width:8ch;padding:.4rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#check-out{min-height:1.5em;margin:.8rem 0 0}
+.next{margin-top:2rem}
+.gfoot{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--muted);border-top:1px solid var(--line)}
