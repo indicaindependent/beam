@@ -1,16 +1,15 @@
-# Conformance: spec MVP 0.3, section 6
+# Conformance: the seven interop checks
 
-Every row is proven with a link, a test or a screenshot before the Jan 8 2027 freeze. Spec text quoted from
-`docs/worldwide_agentic_web_mvp_spec.md` at agentic-web `2775370b`.
+Status as of Dec 25 2026. "Proven" rows link to evidence anyone can re-run.
 
-| # | Spec check (verbatim) | How WarHeatMap Beam shows it | Proof | Status |
-| --- | --- | --- | --- | --- |
-| 1 | Publish a two-agent HOCON network and a manifest from an ordinary HTTPS web host. | `beam.hocon` (two agents) + `agent-manifest.json` on https://beam.warheatmap.app; check_site file rows | live: official `check_site.mjs` at 2775370b on https://beam.warheatmap.app (`--scripted-only`, Chrome `--no-sandbox` wrapper), 2026-12-25: **Result PASS**; S1, S2 (HTTPS), M1-M5, L1, N1-N12, F1, R1, P1, P3, P5, P6 PASS; P2 INFO (real model skipped), P4 INFO. CI re-runs it nightly | live |
-| 2 | Load and run that network in a browser with the site's published default router and model; if BYOK is offered, also demonstrate the user-selected path. | Default: hosted Otari (`api.otari.ai`, no key for judges). BYOK: settings panel run | | |
-| 3 | Call an internal agent and at least one grounded capability through MCP or a registered local site action. | Front agent calls an internal agent + a READ action (`beam_pack` or the public warheatmap read), never `mesh_send` | live: official `check_site.mjs` at 2775370b on https://beam.warheatmap.app (`--scripted-only`, Chrome `--no-sandbox` wrapper), 2026-12-25: **Result PASS**; S1, S2 (HTTPS), M1-M5, L1, N1-N12, F1, R1, P1, P3, P5, P6 PASS; P2 INFO (real model skipped), P4 INFO. CI re-runs it nightly; grounded calls: N10 network.grounded PASS (registered site actions) and N8 PASS | live |
-| 4 | After user approval, load an exact named network from a second origin and run it locally in the caller's browser. | Consent card, then `mesh_bulletin` from its own origin (indicaindependent/mesh-bulletin; address set in M2) | | |
-| 5 | When a user key is active, show that the second site never receives it and cannot change the caller's router. | Network-log capture of a BYOK run calling `mesh_bulletin` | | |
-| 6 | Show that private context is absent at the peer unless a named field is explicitly allowed. | sly_data test: field absent unless named in the allow list | | |
-| 7 | Stop an invalid network, a composition cycle, an over-budget request, and a denied origin with visible errors. | Four fixture networks in `tests/fixtures/` + a "Show me the guards" panel | | |
+| # | Check | Status | Proof |
+|---|---|---|---|
+| 1 | Official `check_site` | **Proven** | `node conformance/check_site.mjs https://beam.warheatmap.app/` = `Result: PASS` (Dec 25 2026, including `P1 page.runs`). Same PASS on `https://mesh.warheatmap.app/`. |
+| 2 | Default router + bring-your-own-key | **Default proven, BYOK pending** | Default: the manifest's `llm_router.base_url` is Beam's no-key demo desk (`/router/v1`, `mock: true`), a scripted OpenAI-compatible router that runs the real agent network and real site actions with no AI model and no key. It refuses any request carrying an `Authorization` header (`deploy/router.js`, tested). BYOK: `byok_router` is hosted Otari; a visitor's key goes from their browser straight to their provider. A recorded BYOK run is still to do. |
+| 3 | Internal agent + grounded read | **Proven** | "Draft a radio line for the newest Haiti event" with no key: `beam_desk` -> `briefer` -> `website_list_events` (live verified events) -> `squeezer` -> `website_draft_bulletin` -> guard PASS, 120/140 bytes (browser run, Dec 25 2026). |
+| 4 | Partner network from a second origin, after consent | **Proven** | `mesh_bulletin` lives at `https://mesh.warheatmap.app/mesh_bulletin` and is the only origin in `allowed_peers`. `check_partner.mjs https://mesh.warheatmap.app/mesh_bulletin --origin https://beam.warheatmap.app` = OK. The runtime shows a consent card before the first call. Beam re-checks every partner line with its own guard (`guardPeer`). |
+| 5 | A visitor's key never reaches a partner | **Pending capture** | By construction: the runtime never forwards a key to partners or to `base_url`, and the demo desk rejects any `Authorization` header (HTTP 400). A network-log capture of a BYOK session is still to record. |
+| 6 | Private context (`sly_data`) | **Pending** | Beam holds no private values today. A test that shows a private value reaching the visitor without any model seeing it is still to add. |
+| 7 | Fixture networks + guards panel | **Proven** | `conformance/fixtures/`: invalid network, call loop, over budget, denied origin. `tests/fixtures.test.mjs` runs each through the unmodified runtime (`validateNetwork`, `RemoteRegistry.checkCycle`, `consumeRemoteBudget`/`consumeAgentBudget`, `manifestAllowsPeer`); each is refused, with a passing control beside it. Live: **Show me the guards** at https://beam.warheatmap.app/#guards. |
 
-Official checker, run nightly by CI against the live site: `node conformance/check_site.mjs https://beam.warheatmap.app/`
+Tests: `node --test tests/*.test.mjs` (site, 81) and `node --test deploy/tests/*.test.mjs` (data route + demo desk, 14).

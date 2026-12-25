@@ -1,0 +1,5 @@
+{ "_fixture": "DENIED ORIGIN: Beam's real manifest lists only mesh.warheatmap.app. Any other site, a look-alike host, http instead of https, or a javascript: URL must be refused before contact. An open policy with a deny list must still refuse the denied site.",
+  "refused": ["https://unknown-site.example", "https://mesh.warheatmap.app.evil.example", "http://mesh.warheatmap.app", "https://beam-warheatmap.app", "javascript:alert(1)"],
+  "allowed": ["https://mesh.warheatmap.app"],
+  "open_policy_manifest": { "peer_policy": { "mode": "open", "deny_origins": ["https://bad.example"] } },
+  "open_policy_refused": ["https://bad.example", "ftp://files.example"] }
