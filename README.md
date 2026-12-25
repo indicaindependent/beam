@@ -9,7 +9,7 @@
 > - Official checker: `node conformance/check_site.mjs https://beam.warheatmap.app/`
 
 ## Status
-Milestone M2: **live** at https://beam.warheatmap.app with 25 live verified events, a read-only data route (`/beam/v1`) and the official checker passing on the live site. Next: M3 real radios (three devices ordered Dec 25), M4 `mesh_bulletin` on mesh.warheatmap.app.
+Live at https://beam.warheatmap.app with 25+ live verified events, a read-only data route (`/beam/v1`), the `mesh_bulletin` partner on https://mesh.warheatmap.app, a "Show me the guards" panel, a MeshCore radio driver ("Connect radio by USB", Web Serial) and printable cards in Ukrainian and Arabic (AI-translated, marked as such). The official checker passes on the live site. Next: real-radio tests on the three devices.
 
 ## How it works
 TODO (M2): diagram. Front agent `beam_desk`, internal agents, site actions (`beam_pack`, `beam_guard`, `mesh_send`), and the peer network `mesh_bulletin` on a second origin ([indicaindependent/mesh-bulletin](https://github.com/indicaindependent/mesh-bulletin)).

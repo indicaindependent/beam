@@ -47,3 +47,13 @@ textarea{width:100%;font:inherit;font-size:1rem;background:var(--bg);color:var(-
 .judges ul{padding-left:1.2rem}.judges li{margin:.4rem 0}
 .credits{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:1.5rem}
 @media (max-width:48rem){.demo{grid-template-columns:1fr}.guard{grid-column:1}.btn.big{width:100%}}
+
+/* Show me the guards */
+.guards h4{margin:1rem 0 .4rem;font-size:1rem}
+.g-list{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.g-row{display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem .6rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px}
+.g-badge{font-weight:700;font-size:.8rem;letter-spacing:.04em;align-self:start;text-align:center;padding:.1rem .3rem;border-radius:6px}
+.g-badge[data-state=pass]{background:#0f3d2a;color:#7ff0b5}
+.g-badge[data-state=block]{background:#4a1515;color:#ffb3b3}
+.g-label{font-weight:600}
+.g-detail{grid-column:2;font-size:.9rem;opacity:.85;word-break:break-word}

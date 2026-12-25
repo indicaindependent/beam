@@ -88,3 +88,33 @@ for (const t of ["Take cover now.", "Get inside.", "Stay inside tonight.", "Powe
 }
 test("imperative inside the recorded official quote still passes", () => passes('Oblast administration: "go to shelter".'));
 test("guardPeer blocks imperative start", () => assert.equal(guardPeer("X1 Flood: Take cover now | V0").pass, false));
+
+// Guards-panel findings (Dec 25 2026): a site named by description, and armoured movement, passed before.
+test("guards panel finding: a single site named by description is blocked", () => {
+  blocked("Fire at the central railway station in Kharkiv Oblast", "exact location");
+  blocked("Shelling near the main hospital of Kharkiv", "exact location");
+});
+test("guards panel finding: armoured and directional movement is blocked", () => {
+  blocked("Armoured column moving north toward Kharkiv Oblast now", "movement");
+  blocked("Tanks spotted near the border", "movement");
+  blocked("Vehicles heading southwest from the city", "movement");
+});
+test("guards panel finding: regional facility headlines still pass", () => {
+  passes("Strike reported on a missile plant in the region");
+  passes("Officials report damage to energy infrastructure");
+});
+
+// Max 6b2ea881: five bypasses of the Dec 25 afternoon guard.
+test("Max 6b2ea881: determiner or possessive picks out a single site", () => {
+  blocked("Fire at the old central main railway station in Kharkiv Oblast", "exact location");
+  blocked("The central railway station was hit", "exact location");
+  blocked("Kharkiv's central railway station hit", "exact location");
+});
+test("Max 6b2ea881: military subject near a motion verb is blocked", () => {
+  blocked("Self-propelled guns repositioning near the front", "movement");
+  blocked("Forces pushing east from the river", "movement");
+});
+test("Max 6b2ea881: generic plurals and article-less heads still pass", () => {
+  passes("Hospitals damaged in overnight strikes");
+  passes("A hospital damaged in overnight strikes");
+});

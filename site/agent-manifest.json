@@ -26,11 +26,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://mesh.warheatmap.app"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only (mesh_bulletin peer arrives in milestone 4)."
+    "note": "Calls only mesh_bulletin at mesh.warheatmap.app, after the visitor agrees, plus page-local actions."
   },
   "agent_mcp": {
     "protocol": "beam-agent-mcp/v1",
@@ -55,7 +57,13 @@
         "url": "beam"
       }
     ],
-    "imports": [],
+    "imports": [
+      {
+        "network": "mesh_bulletin",
+        "url": "https://mesh.warheatmap.app/mesh_bulletin",
+        "label": "mesh_bulletin (WarHeatMap Beam partner site)"
+      }
+    ],
     "link_updates": {
       "mode": "browser-local"
     }
@@ -79,7 +87,9 @@
       "queue_bulletin",
       "unqueue_bulletin",
       "send_bulletin",
-      "read_radio_inbox"
+      "read_radio_inbox",
+      "check_peer_line",
+      "queue_peer_line"
     ]
   }
 }

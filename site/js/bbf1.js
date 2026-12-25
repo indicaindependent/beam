@@ -104,8 +104,19 @@ const NAMED_RULES = [
   new RegExp(`[A-Z][\\p{L}'’-]+\\s+(?:[Ss]t|[Aa]ve|[Rr]d|[Bb]lvd|[Ll]n|[Ss]q|[Hh]wy|[Dd]r|[Pp]r)\\.(?=\\s|$|,|;)`, "u"),
   // districts/blocks with numbers
   /\b(?:district|block|sector|microdistrict|quarter|zone)\s+(?:No\.?\s*)?\d+\b/i,
+  // a single site picked out by a determiner or possessive (Max 6b2ea881): "the old central main railway station",
+  // "The central railway station was hit", "Gaza's central railway station". Plurals and "a hospital" still pass.
+  new RegExp(`\\b(?:the|this|that)\\s+(?:[\\p{L}'’-]+\\s+){0,4}${OBJ}\\b`, "iu"),
+  new RegExp(`[\\p{L}]+['’]s\\s+(?:[\\p{L}'’-]+\\s+){0,3}${OBJ}\\b`, "iu"),
 ];
-const MOVEMENT = /\b(?:convoy|columns? of|troops? (?:are|were|is|was) (?:at|near|moving|massing)|positions? (?:at|near)|battalion|brigade|regiment|moving toward|advancing (?:on|toward|towards)|heading (?:to|toward|towards)|deploying|deployed to|massing near)\b/i;
+const MOVEMENT = /\b(?:armou?red\s+(?:columns?|vehicles?|convoys?|units?)|tanks?\s+(?:moving|heading|advancing|seen|spotted|massing)|(?:moving|heading|advancing|driving|rolling)\s+(?:north|south|east|west)\w*|columns?\b[^.]{0,30}\b(?:moving|heading|advancing)|convoy|columns? of|troops? (?:are|were|is|was) (?:at|near|moving|massing)|positions? (?:at|near)|battalion|brigade|regiment|moving toward|advancing (?:on|toward|towards)|heading (?:to|toward|towards)|deploying|deployed to|massing near)\b/i;
+// Max 6b2ea881: any military subject within 40 characters of a motion verb or compass word, either order.
+const capw = (w) => `[${w[0].toUpperCase()}${w[0]}]${w.slice(1)}`;
+const MIL = `(?:${["forces","troops","units","guns","artillery","columns?","convoys?","armou?r","armou?red","vehicles","tanks?","soldiers","battalions?","brigades?","infantry","howitzers?"].map(capw).join("|")})`;
+const MOVE_VERB = `(?:${["moving","moved","heading","advancing","advanced","pushing","pushed","repositioning","repositioned","redeploying","redeployed","massing","massed","rolling","driving","withdrawing","retreating","crossing","crossed"].map(capw).join("|")})`;
+// compass words lowercase only, so place names like "West Bank" or "South Sudan" are not movement
+const MOVE = `(?:${MOVE_VERB}|(?:north|south|east|west)(?:ward|wards|ern|east|west)?)`;
+const MOVEMENT2 = new RegExp(`\\b${MIL}\\b[^.]{0,40}\\b${MOVE}\\b|\\b${MOVE}\\b[^.]{0,40}\\b${MIL}\\b`);
 const ADVICE = /\b(?:evacuate|evacuation ordered for you|take shelter|shelter now|seek shelter|shelter advised|go to|head to|move to|get to|stay (?:inside|indoors|home|away)|keep away|hide|leave (?:the|your|now|immediately)|advised|urged to|recommended to)\b/i;
 // Max re-check (Dec 25, 959fef38): any sentence that STARTS with an imperative verb is advice.
 const IMPERATIVE_START = /(?:^|[:.!?;]\s+)(?:take (?:cover|shelter)|go|move|get (?:down|inside|out|in|away)|stay|run|flee|close|head|leave|hide|evacuate|shelter|keep|lock|turn off|switch off)\b/i;
@@ -115,7 +126,7 @@ export function contentReasons(s) {
   const r = [];
   if (LOCATION_RULES.some(re => re.test(s))) r.push("removed exact location (coordinates or distance)");
   if (NAMED_RULES.some(re => re.test(s))) r.push("removed exact location (place or object finer than region)");
-  if (MOVEMENT.test(s)) r.push("removed movement or unit details");
+  if (MOVEMENT.test(s) || MOVEMENT2.test(s)) r.push("removed movement or unit details");
   return r;
 }
 
@@ -176,6 +187,7 @@ export function guardPeer(line) {
   const s = normalize(raw);
   const reasons = charReasons(raw);
   if (!/^X1 /.test(s) || !/\| V0$/.test(s)) reasons.push("peer line must start X1 and end | V0");
+  if (/^X1\s*:/.test(s) || /:\s*\| V0$/.test(s)) reasons.push("peer line needs a title and a body");
   if (/\b(verified|warheatmap|beam)\b/i.test(s)) reasons.push("peer line carries Beam trust words");
   reasons.push(...contentReasons(s));
   if (ADVICE.test(s) || ADDRESSED.test(s) || IMPERATIVE_START.test(s.replace(/^X1 [^:]*:\s*/, ""))) reasons.push("peer lines may not carry safety advice");

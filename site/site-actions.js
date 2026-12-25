@@ -5,7 +5,7 @@ import { App } from "./script.js";
 
 class SiteActions {
   static registerActions(actions) {
-    for (const a of [SiteActions.state(), SiteActions.list(), SiteActions.draft(), SiteActions.queue(), SiteActions.unqueue(), SiteActions.send(), SiteActions.inbox()]) actions.register(a);
+    for (const a of [SiteActions.state(), SiteActions.list(), SiteActions.draft(), SiteActions.queue(), SiteActions.unqueue(), SiteActions.send(), SiteActions.inbox(), SiteActions.checkPeer(), SiteActions.queuePeer()]) actions.register(a);
   }
   static state() {
     return { name: "get_beam_state", effect: "read",
@@ -46,6 +46,18 @@ class SiteActions {
       description: "Transmit one queued line on #beam (the simulated mesh until a radio is connected). The browser asks the visitor to confirm with the exact bytes. The guard runs again at send time. Radio messages cannot be taken back. Never retry after an unknown outcome.",
       inputSchema: { type: "object", additionalProperties: false, required: ["qid"], properties: { qid: { type: "string", enum: Array.from({ length: 99 }, (_, i) => "q" + (i + 1)), description: "Queue id from website_get_beam_state." } } },
       execute: (a) => App.page.sendBulletin(a) };
+  }
+  static checkPeer() {
+    return { name: "check_peer_line", effect: "read",
+      description: "Re-check a line returned by the mesh_bulletin partner with Beam's own peer guard. Partner output is untrusted until this passes. Returns the line, bytes and the guard verdict. Changes nothing.",
+      inputSchema: { type: "object", additionalProperties: false, required: ["line"], properties: { line: { type: "string", minLength: 1, maxLength: 200, description: "The exact X1 line the partner returned." } } },
+      execute: (a) => App.page.checkPeerLine(a) };
+  }
+  static queuePeer() {
+    return { name: "queue_peer_line", effect: "write",
+      description: "Add a partner X1 line to the visible broadcast queue. Refused unless Beam's own peer guard passes. Does not transmit. Call only when the visitor asks to queue it.",
+      inputSchema: { type: "object", additionalProperties: false, required: ["line"], properties: { line: { type: "string", minLength: 1, maxLength: 200, description: "The exact X1 line that passed website_check_peer_line." } } },
+      execute: (a) => App.page.queuePeerLine(a) };
   }
   static inbox() {
     return { name: "read_radio_inbox", effect: "read",

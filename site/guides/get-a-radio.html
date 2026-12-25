@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a radio | WarHeatMap Beam</title>
+  <meta name="description" content="Hear WarHeatMap Beam with one small LoRa radio and your phone. Which radio to buy and how to set it up.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="wordmark" href="../">WarHeatMap Beam</a>
+    <nav aria-label="Main">
+      <a href="../#how">How it works</a>
+      <a href="get-a-radio.html">Get a radio</a>
+      <a href="listen-safely.html">Listen safely</a>
+      <a href="card.html">Printable card</a>
+      <a href="https://github.com/indicaindependent/beam">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="guide">
+    <h1>Get a radio</h1>
+    <p class="lead">You can hear Beam with one small radio and your phone.</p>
+
+    <h2>Which radio</h2>
+    <p>Pick one small radio (people call them LoRa radios).<br>Buy the <strong>915 MHz</strong> version in the US. Buy <strong>868 MHz</strong> in Europe.<br>Prices change. Check the price on the day.</p>
+    <div class="radios">
+      <article class="radio-card">
+        <img src="img/t1000e.jpg" alt="SenseCAP T1000-E, a black radio the size of a credit card" width="480" height="360" loading="lazy">
+        <h3>SenseCAP T1000-E for MeshCore</h3>
+        <p class="badge">Easiest</p>
+        <p>Card-sized, waterproof, long battery. Ships with MeshCore already on it.</p>
+        <p><a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-MeshCore-p-7048.html" rel="noopener">Buy from Seeed Studio</a></p>
+      </article>
+      <article class="radio-card">
+        <img src="img/t1000e.jpg" alt="SenseCAP T1000-E" width="480" height="360" loading="lazy">
+        <h3>SenseCAP T1000-E (Meshtastic version)</h3>
+        <p class="badge">One extra step</p>
+        <p>Same radio, sold on Amazon with Meshtastic. Switch it to MeshCore once, over USB (see below).</p>
+        <p><a href="https://www.amazon.com/dp/B0DJ6KGXKB" rel="noopener">Buy on Amazon</a></p>
+      </article>
+      <article class="radio-card">
+        <img src="img/n30.jpg" alt="Meshnology N30, a small radio in a red case with an antenna" width="480" height="480" loading="lazy">
+        <h3>Meshnology N30</h3>
+        <p class="badge">Cheapest, some assembly</p>
+        <p>Small board in a case with a screen. Comes in parts. Battery lasts about 4 to 5 hours, so bring a power bank. Switch it to MeshCore once, over USB.</p>
+        <p><a href="https://www.amazon.com/dp/B0FMNKTM38" rel="noopener">Buy on Amazon</a> · <a href="https://meshnology.com/products/n30-esp32-lora-v3-development-board-1100mah-battery-protect-case-set-with-863-928mhz-antenna-sx1262-lora-v3-devices" rel="noopener">Buy from Meshnology</a></p>
+      </article>
+    </div>
+
+    <h2>Set it up</h2>
+    <ol class="steps">
+      <li>Charge the radio.</li>
+      <li>Only if your radio came with Meshtastic: plug it into a computer with a USB cable, open the MeshCore web flasher in Chrome or Edge, and install the <em>Companion</em> firmware. Do this once, while you have internet.</li>
+      <li>Install the free MeshCore app on your phone.</li>
+      <li>Open the app and pair it with the radio.</li>
+      <li>Join the channel <strong>#beam</strong>.</li>
+    </ol>
+    <p>That's it. You are listening.</p>
+
+    <h2>Want to send for others?</h2>
+    <p>Plug the radio into a computer with a USB cable.<br>Open <a href="../">beam.warheatmap.app</a> and press "I have a radio".<br>You approve every message before it goes out.</p>
+    <p class="next"><a class="btn primary" href="listen-safely.html">Next: listen safely</a></p>
+  </main>
+  <footer class="gfoot"><p>WarHeatMap Beam is open source. Events come from <a href="https://warheatmap.app">warheatmap.app</a>: verified, region level, at least three hours old.</p></footer>
+</body>
+</html>
