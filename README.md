@@ -9,7 +9,7 @@
 > - Official checker: `node conformance/check_site.mjs https://beam.warheatmap.app/`
 
 ## Status
-Milestone M1: repository, CI and docs. The site, network and radio code land in M2-M3. Freeze Jan 8 2027.
+Milestone M1: the judge page, five-agent network, site actions, BBF1 v0.2 and the simulated mesh are in; the official checker passes locally. Next: hosting (M2), real radios (M3), mesh_bulletin (M4). Freeze Jan 8 2027.
 
 ## How it works
 TODO (M2): diagram. Front agent `beam_desk`, internal agents, site actions (`beam_pack`, `beam_guard`, `mesh_send`), and the peer network `mesh_bulletin` on a second origin ([indicaindependent/mesh-bulletin](https://github.com/indicaindependent/mesh-bulletin)).

@@ -1,0 +1,18 @@
+{
+  "label": "SAMPLE",
+  "note": "Labelled sample snapshot of verified warheatmap.app events (fetched Dec 25 2026). Region-level places only. Used automatically when the live /beam/v1 route is down. No casualty-led events.",
+  "fetched_at": "2026-12-25T13:05:00Z",
+  "events": [
+    {"id":"6b2e4dd81a21c9bb5d7286db","title":"Ukraine says Russia launched a pre-ceasefire blitz on Ukraine","category":"airstrike","severity":"high","region_name":"Ukraine","country":"Ukraine","time_utc":"2026-12-25T07:30:00Z","sources":1,"verified":true},
+    {"id":"6b2e31a0c2ce0902d3b476b5","title":"Hezbollah pauses protests for Christmas as Lebanon's prime minister condemns rioters","category":"protest","severity":"low","region_name":"Lebanon","country":"Lebanon","time_utc":"2026-12-24T18:40:00Z","sources":1,"verified":true},
+    {"id":"6b2d96b4ae3282e441f0a5e5","title":"New violence displaces thousands in Haiti as IOM launches $76.8 million appeal","category":"humanitarian","severity":"high","region_name":"Haiti","country":"Haiti","time_utc":"2026-12-24T17:30:00Z","sources":1,"verified":true},
+    {"id":"6b2d5efa7017e48ce6491ab4","title":"Ethiopia warns Sudan's RSF forces to stay clear of the border","category":"other","severity":"low","region_name":"Ethiopia-Sudan border","country":"Ethiopia","time_utc":"2026-12-24T15:50:00Z","sources":2,"verified":true},
+    {"id":"6b2d17efa392fc6c309b7cbd","title":"Christmas ceasefire between Ukraine and Russia takes effect","category":"diplomacy","severity":"low","region_name":"Ukraine","country":"Ukraine","time_utc":"2026-12-24T09:45:00Z","sources":2,"verified":true},
+    {"id":"6b2d96b4ae3282e441f0a5e6","title":"UN warns 340,000 people in Haiti need urgent assistance","category":"humanitarian","severity":"medium","region_name":"Haiti","country":"Haiti","time_utc":"2026-12-24T09:30:00Z","sources":1,"verified":true},
+    {"id":"6b2d7b0acd67a3176706048a","title":"Myanmar says it will pause Christmas offensives as air strikes continue","category":"airstrike","severity":"high","region_name":"Myanmar","country":"Myanmar","time_utc":"2026-12-23T23:35:00Z","sources":1,"verified":true},
+    {"id":"6b2ca7413274951b897da3ee","title":"Myanmar military-backed leader announces 36-hour unilateral Christmas ceasefire","category":"diplomacy","severity":"medium","region_name":"Myanmar","country":"Myanmar","time_utc":"2026-12-23T16:15:00Z","sources":1,"verified":true},
+    {"id":"6b2b8e64dd121737ea1ed43f","title":"Hezbollah supporters block roads during anti-government protests","category":"protest","severity":"medium","region_name":"Beirut Governorate","country":"Lebanon","time_utc":"2026-12-23T08:10:00Z","sources":3,"verified":true},
+    {"id":"6b2b7ff1a51f788774fbbb9e","title":"Ukraine reports a missile threat to Kyiv; all bridges closed","category":"missile","severity":"medium","region_name":"Kyiv City","country":"Ukraine","time_utc":"2026-12-23T07:10:00Z","sources":1,"verified":true},
+    {"id":"6b2d7b0acd67a3176706048b","title":"Sahel junta leaders vow to resist efforts to undermine their alliance","category":"other","severity":"low","region_name":"Sahel","country":"Mali","time_utc":"2026-12-23T20:25:00Z","sources":1,"verified":true}
+  ]
+}
