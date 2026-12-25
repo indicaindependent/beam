@@ -1,0 +1,10 @@
+{
+  "name": "warheatmap-beam",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "account_id": "91e3df7c6e6ad68916abed8239621648",
+  "assets": { "directory": "../dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/beam/v1/*"] },
+  "routes": [ { "pattern": "beam.warheatmap.app", "custom_domain": true } ],
+  "ratelimits": [ { "name": "BEAM_RL", "namespace_id": "1225", "simple": { "limit": 30, "period": 60 } } ],
+  "workers_dev": true
+}

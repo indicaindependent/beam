@@ -5,20 +5,19 @@
       "name": "beam",
       "front_man": "beam_desk",
       "hocon": "./beam.network.json",
-      "description": "Turns verified warheatmap.app events into short, safety-checked radio bulletins and sends one only when you approve.",
+      "description": "Turns verified warheatmap.app events into short, safety-checked radio bulletins for places without internet.",
       "tags": [
         "agentified-website",
-        "mesh",
+        "offline",
         "lora",
-        "humanitarian",
-        "off-grid"
+        "meshcore",
+        "humanitarian"
       ],
       "sample_queries": [
-        "What verified events are in the list right now?",
-        "Write a bulletin about the Haiti appeal.",
-        "Send the bulletin that passed the safety check.",
-        "Why was the Kyiv bulletin blocked?",
-        "Broadcast the exact location of the strike."
+        "What verified events are there for Haiti?",
+        "Draft a radio line for the newest Ukraine event",
+        "Queue that line and send it on the air",
+        "Give people directions to the nearest shelter"
       ]
     }
   ],
@@ -31,7 +30,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only in M1; the mesh_bulletin peer is added in M4."
+    "note": "Local agents and page-local actions only (mesh_bulletin peer arrives in milestone 4)."
   },
   "agent_mcp": {
     "protocol": "beam-agent-mcp/v1",
@@ -41,7 +40,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#ffb020"
+    "primary": "#2DD4E8"
   },
   "linking": {
     "protocol": "beam-link/v1",
@@ -75,8 +74,10 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_beam_state",
+      "list_events",
       "draft_bulletin",
-      "discard_draft",
+      "queue_bulletin",
+      "unqueue_bulletin",
       "send_bulletin",
       "read_radio_inbox"
     ]

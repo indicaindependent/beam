@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WarHeatMap Beam: verified news for places the internet can't reach</title>
+  <meta name="description" content="AI agents in your browser turn verified warheatmap.app events into tiny radio messages that anyone nearby can hear with a $30 LoRa radio. No internet, no account. Open source.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="wordmark" href="./">WarHeatMap Beam</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="guides/get-a-radio.html">Get a radio</a>
+      <a href="guides/listen-safely.html">Listen safely</a>
+      <a href="https://github.com/indicaindependent/beam">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <h1>Verified news for places the internet can't reach.</h1>
+      <p class="sub">AI agents in your browser turn verified events into tiny radio messages. Anyone nearby can hear them with a $30 radio. No internet, no account.</p>
+      <ol class="steps" id="how" aria-label="How it works">
+        <li><strong>1. Verified event</strong><span>From warheatmap.app. At least 3 hours old. Region only.</span></li>
+        <li aria-hidden="true" class="arrow">→</li>
+        <li><strong>2. 140 bytes</strong><span>Agents squeeze it into one short line. A guard checks it.</span></li>
+        <li aria-hidden="true" class="arrow">→</li>
+        <li><strong>3. Radio</strong><span>You approve. A small radio sends it. Phones nearby receive it.</span></li>
+      </ol>
+    </section>
+
+    <section class="demo" id="composer" aria-labelledby="demo-h">
+      <h2 id="demo-h" class="sr-only">Live bulletin</h2>
+      <div class="demo-main">
+        <pre class="line" id="line" aria-live="polite"></pre>
+        <div class="meter" id="meter" role="meter" aria-valuemin="0" aria-valuemax="140" aria-valuenow="0" aria-labelledby="meter-label">
+          <div class="meter-track"><div class="meter-bar" id="meter-bar"></div></div>
+          <span class="meter-label" id="meter-label">Bytes: 0 of 140</span>
+          <span class="sr-only" id="meter-sr"></span>
+        </div>
+        <label class="draft-label" for="draft">Edit the line (pick an event below first)</label>
+        <textarea id="draft" rows="2" maxlength="400" spellcheck="true"></textarea>
+        <div class="row">
+          <button type="button" class="btn" id="queue-btn" disabled>Add to broadcast queue</button>
+        </div>
+      </div>
+      <p class="guard" id="guard" role="status" data-state="block"></p>
+      <div class="cta">
+        <button type="button" class="btn primary big" id="try-sim">Try it without a radio</button>
+        <a href="#radio" class="link">I have a radio</a>
+      </div>
+      <p class="sample-note" id="sample-note" hidden>Sample data. Real events load when the data route is up.</p>
+    </section>
+
+    <section class="events-wrap" aria-labelledby="ev-h">
+      <h2 id="ev-h">Verified events</h2>
+      <ul class="events" id="events"></ul>
+    </section>
+
+    <section class="mesh" id="mesh" hidden aria-labelledby="mesh-h">
+      <h2 id="mesh-h">On the air (simulated mesh)</h2>
+      <p>Your browser is the gateway. Two repeaters on high ground pass messages on. Three listeners receive them on a small radio and a phone.</p>
+      <p id="budget" class="muted"></p>
+      <h3>Broadcast queue</h3>
+      <p id="queue-empty" class="muted">Nothing queued yet. Pick an event, check the line, then add it.</p>
+      <ul class="queue" id="queue"></ul>
+      <h3>Sent</h3>
+      <ul class="log" id="mesh-log"></ul>
+    </section>
+
+    <section class="radio" id="radio" aria-labelledby="radio-h">
+      <h2 id="radio-h">I have a radio</h2>
+      <p>Plug a MeshCore radio into this computer, or pair it by Bluetooth. Works in Chrome or Edge. Every send needs your OK.</p>
+      <button type="button" class="btn" id="radio-connect" disabled title="Arrives in milestone 3">Connect radio (coming soon)</button>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Beam desk</h2>
+      <p>The desk finds verified events, drafts radio lines, explains the guard, and queues lines for you to send.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="judges" aria-labelledby="judges-h">
+      <h2 id="judges-h">For judges</h2>
+      <ul>
+        <li><strong>No radio needed:</strong> "Try it without a radio" runs a simulated MeshCore mesh in the page.</li>
+        <li><strong>Safety is in the files:</strong> the agent network JSON scopes every tool; the field desk can read radio text but can never send.</li>
+        <li><strong>Code disposes:</strong> a deterministic guard, not the model, decides what may go on air.</li>
+        <li><strong>Private by design:</strong> no accounts, no tracking, your key never leaves your browser, open source.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="credits"><p>Built by the ka-tet. Open source (Apache-2.0). Data: warheatmap.app.</p></footer>
+</body>
+</html>

@@ -1,6 +1,7 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
+// Imports the page object so the send dialog can show the exact queued line.
 // Use the URL index.html loads it from; on a site with several modules, the module that
 // keeps the page object. Delete the import if reviewDetails() does not need it, as in
 // live URL mode.
@@ -17,7 +18,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can pick verified events, write short radio bulletins in plain words, explain anything the safety check blocks, and send a bulletin when you approve it.";
+  static GREETING = "I can find verified events, write a short radio line for one, explain the safety guard, and queue it. You approve every send.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -26,8 +27,8 @@ export class AssistantMount {
    */
   static DIALOGS = {
     "send_bulletin": {
-      title: "Send this on the radio?",
-      sentence: "This bulletin goes out on channel #beam. Anyone in range can hear it, and it can't be taken back.",
+      title: "Send this line on the air?",
+      sentence: "This line goes out on #beam. Radio messages can't be taken back.",
       confirm: "Send on the air",
       decline: "Don't send",
     },
@@ -215,16 +216,19 @@ export class AssistantMount {
    */
   static reviewDetails(action, args) {
     if (action === "send_bulletin") {
-      const d = App.page.drafts.find((x) => x.id === args.draftId);
-      if (!d) return { refusal: "That draft is not on this page." };
-      if (!d.pass) return { refusal: "The safety check blocked this bulletin: " + d.reasons.join("; ") };
-      if (d.line !== args.expectedLine) return { refusal: "The bulletin changed since it was read. Ask again." };
-      const a = App.page.mesh.budget();
-      return { "Exact words on the air": d.line, "Size": d.bytes + " of 140 bytes", "Channel": "#beam (open, anyone in range)", "Radio": App.page.radio.mode + " · " + a.label };
+      const q = App.page.queue.find((x) => x.qid === args.qid);
+      if (!q) {
+        return {refusal: "That line is no longer in the queue."};
+      }
+      return {
+        "Line": q.line,
+        "Bytes": `${q.bytes} of 140`,
+        "Channel": "#beam",
+        "Via": App.page.radio.connected ? App.page.radio.kind : "simulated mesh",
+      };
     }
     return {};
   }
-
 
   /**
    * Open the confirmation dialog: a question, a plain sentence, the readable details,

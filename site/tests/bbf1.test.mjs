@@ -81,3 +81,10 @@ test("parseTail marks fields as claimed", () => {
   const p = parseTail(line("Power cuts reported."));
   assert.equal(p.claimed_verified, true); assert.equal(p.claimed_sources, 3); assert.match(p.note, /claimed/);
 });
+
+// ---- Max re-check fix: sentence-initial imperatives ----
+for (const t of ["Take cover now.", "Get inside.", "Stay inside tonight.", "Power cuts reported. Go to basements.", "Stay tuned."]) {
+  test(`blocks imperative start: ${t}`, () => blocked(t, "official quote"));
+}
+test("imperative inside the recorded official quote still passes", () => passes('Oblast administration: "go to shelter".'));
+test("guardPeer blocks imperative start", () => assert.equal(guardPeer("X1 Flood: Take cover now | V0").pass, false));
