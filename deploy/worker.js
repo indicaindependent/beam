@@ -109,6 +109,9 @@ async function overLimit(ip, ctx, limit = 30) {
 
 export default {
   async fetch(req, env, ctx) {
+    // Dec 26 2026: Beam moved to beam.warheatmap.com, a plain zone with no edge features, so the live site equals
+    // GitHub. The old warheatmap.app hostname answers with a permanent redirect (no HTML, so nothing is injected).
+    { const u0 = new URL(req.url); if (u0.hostname.endsWith(".warheatmap.app")) { u0.hostname = u0.hostname.replace(/\.warheatmap\.app$/, ".warheatmap.com"); return Response.redirect(u0.toString(), 301); } }
     const url = new URL(req.url);
     if (url.pathname.startsWith("/beam/v1/") || url.pathname === "/beam/v1") {
       // Max d622dfc0: 30/min per IP. Cloudflare's limiter binding first; measured not enforcing on Dec 25 (186 requests, 0 x 429),

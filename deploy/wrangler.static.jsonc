@@ -3,6 +3,6 @@
   "compatibility_date": "2026-12-01",
   "account_id": "91e3df7c6e6ad68916abed8239621648",
   "assets": { "directory": "../dist", "not_found_handling": "404-page" },
-  "routes": [ { "pattern": "beam.warheatmap.app", "custom_domain": true } ],
+  "routes": [ { "pattern": "beam.warheatmap.com", "custom_domain": true }, { "pattern": "beam.warheatmap.app", "custom_domain": true } ],
   "workers_dev": true
 }

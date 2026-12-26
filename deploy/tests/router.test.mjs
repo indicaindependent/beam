@@ -38,12 +38,12 @@ test("never writes: queue/send and advice are text only", () => {
 });
 test("HTTP: refuses any Authorization header, streams SSE, 404s other paths", async () => {
   const body = JSON.stringify({ messages: [{ role: "system", content: "You are the desk on the WarHeatMap Beam website." }, { role: "user", content: "hello" }], tools: DESK });
-  const k = await handleRouter(new Request("https://beam.warheatmap.app/router/v1/chat/completions", { method: "POST", body, headers: { Authorization: "Bearer sk-x" } }));
+  const k = await handleRouter(new Request("https://beam.warheatmap.com/router/v1/chat/completions", { method: "POST", body, headers: { Authorization: "Bearer sk-x" } }));
   assert.equal(k.status, 400);
-  const r = await handleRouter(new Request("https://beam.warheatmap.app/router/v1/chat/completions", { method: "POST", body }));
+  const r = await handleRouter(new Request("https://beam.warheatmap.com/router/v1/chat/completions", { method: "POST", body }));
   assert.equal(r.headers.get("Content-Type"), "text/event-stream"); const t = await r.text();
   assert.match(t, /no-key demo desk/i); assert.match(t, /data: \[DONE\]/);
-  assert.equal((await handleRouter(new Request("https://beam.warheatmap.app/router/v1/other", { method: "POST", body }))).status, 404);
+  assert.equal((await handleRouter(new Request("https://beam.warheatmap.com/router/v1/other", { method: "POST", body }))).status, 404);
 });
 
 // Max afc1fff9 M1: 180 KB of "put " must not backtrack. M2: hostile radio text comes back inert.

@@ -19,7 +19,7 @@ function onEv(d) {
 }
 await send("Network.enable", { maxPostDataSize: 1e7 }); await send("Page.enable"); await send("Runtime.enable");
 const ev = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
-await send("Page.navigate", { url: "https://beam.warheatmap.app/?byok=" + Date.now() }); await sleep(4000);
+await send("Page.navigate", { url: "https://beam.warheatmap.com/?byok=" + Date.now() }); await sleep(4000);
 await ev(`(()=>{sessionStorage.setItem("nsweb-byok-tab-key",${JSON.stringify(KEY)});sessionStorage.setItem("nsweb-byok-key",${JSON.stringify(KEY)});sessionStorage.setItem("nsweb-byok-model",${JSON.stringify(MODEL)});sessionStorage.setItem("nsweb-byok-router",${JSON.stringify(ROUTER)});return 1})()`);
 await send("Page.reload", { ignoreCache: true }); await sleep(6000);
 for (const p of PROMPTS) {

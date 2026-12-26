@@ -22,7 +22,7 @@ test("fixture CYCLE: a partner calling Beam back is stopped before the call", ()
   const f = fx("cycle.json"); const reg = new RemoteRegistry();
   const chain = f.chain.map(([o, n]) => reg.cacheKey(o, n));
   assert.throws(() => reg.checkCycle(chain, ...f.next), (e) => e.code === "COMPOSITION_CYCLE");
-  assert.doesNotThrow(() => reg.checkCycle(chain.slice(0, 1), "https://mesh.warheatmap.app/", "mesh_bulletin"), "control: a first call to the partner is fine");
+  assert.doesNotThrow(() => reg.checkCycle(chain.slice(0, 1), "https://mesh.warheatmap.com/", "mesh_bulletin"), "control: a first call to the partner is fine");
 });
 test("fixture OVER BUDGET: partner calls, repeat calls, agent calls and the deadline all stop", () => {
   const f = fx("over-budget.json"); const now = 1_000_000;
