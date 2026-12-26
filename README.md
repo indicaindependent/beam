@@ -3,13 +3,13 @@
 **Verified conflict news, carried by radio to people without internet.** An open agentic website: browser agents pick verified warheatmap.app events, squeeze each into a tiny radio bulletin, check it, and, with your click on every send, put it on a stock MeshCore mesh through a $25-40 LoRa radio plugged into your browser. People with no internet read it in the free MeshCore app.
 
 > **For judges**
-> - Live site: https://beam.warheatmap.app. No key needed: the default model runs on hosted Otari.
+> - Live site: https://beam.warheatmap.com. No key needed: the default model runs on hosted Otari.
 > - No radio needed: the simulated mesh shows every send.
 > - The seven interop checks and their proof: [docs/CONFORMANCE.md](docs/CONFORMANCE.md).
-> - Official checker: `node conformance/check_site.mjs https://beam.warheatmap.app/`
+> - Official checker: `node conformance/check_site.mjs https://beam.warheatmap.com/`
 
 ## Status
-Live at https://beam.warheatmap.app with 25+ live verified events, a read-only data route (`/beam/v1`), the `mesh_bulletin` partner on https://mesh.warheatmap.app, a "Show me the guards" panel, a MeshCore radio driver ("Connect radio by USB", Web Serial) and printable cards in Ukrainian and Arabic (AI-translated, marked as such). The official checker passes on the live site. Next: real-radio tests on the three devices.
+Live at https://beam.warheatmap.com with 25+ live verified events, a read-only data route (`/beam/v1`), the `mesh_bulletin` partner on https://mesh.warheatmap.com, a "Show me the guards" panel, a MeshCore radio driver ("Connect radio by USB", Web Serial) and printable cards in Ukrainian and Arabic (AI-translated, marked as such). The official checker passes on the live site. Next: real-radio tests on the three devices.
 
 ## How it works
 TODO (M2): diagram. Front agent `beam_desk`, internal agents, site actions (`beam_pack`, `beam_guard`, `mesh_send`), and the peer network `mesh_bulletin` on a second origin ([indicaindependent/mesh-bulletin](https://github.com/indicaindependent/mesh-bulletin)).

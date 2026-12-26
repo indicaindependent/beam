@@ -57,8 +57,8 @@ async function runAll() {
   if (manifest) {
     const bad = "https://unknown-site.example";
     row(n, `Call a site not on the allow list (${bad})`, manifestAllowsPeer(bad, manifest), manifestAllowsPeer(bad, manifest) ? "allowed" : "refused before any contact");
-    const ok = manifestAllowsPeer("https://mesh.warheatmap.app", manifest);
-    row(n, "Call our listed partner (mesh.warheatmap.app)", ok, ok ? "allowed, after the visitor agrees on a card" : "refused");
+    const ok = manifestAllowsPeer("https://mesh.warheatmap.com", manifest);
+    row(n, "Call our listed partner (mesh.warheatmap.com)", ok, ok ? "allowed, after the visitor agrees on a card" : "refused");
   }
   try { const reg = new RemoteRegistry(); const k = RemoteRegistry.keyOf(location.origin, "beam"); reg.checkCycle([k], location.origin, "beam"); row(n, "A partner that calls Beam back (a loop)", true, "allowed"); }
   catch (e) { row(n, "A partner that calls Beam back (a loop)", false, e.message); }

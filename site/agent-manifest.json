@@ -22,17 +22,17 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://beam.warheatmap.app/router/v1",
+    "base_url": "https://beam.warheatmap.com/router/v1",
     "mock": true,
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://mesh.warheatmap.app"
+    "https://mesh.warheatmap.com"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only mesh_bulletin at mesh.warheatmap.app, after the visitor agrees, plus page-local actions."
+    "note": "Calls only mesh_bulletin at mesh.warheatmap.com, after the visitor agrees, plus page-local actions."
   },
   "agent_mcp": {
     "protocol": "beam-agent-mcp/v1",
@@ -60,7 +60,7 @@
     "imports": [
       {
         "network": "mesh_bulletin",
-        "url": "https://mesh.warheatmap.app/mesh_bulletin",
+        "url": "https://mesh.warheatmap.com/mesh_bulletin",
         "label": "mesh_bulletin (WarHeatMap Beam partner site)"
       }
     ],

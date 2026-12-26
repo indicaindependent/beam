@@ -1,3 +1,3 @@
 { "_fixture": "OVER BUDGET: one visitor message tries more partner calls and agent calls than the runtime allows, and runs past the 90-second deadline.",
   "composition": { "remoteCalls": 0, "maxRemoteCalls": 2, "maxCallsPerPeer": 1, "agentCalls": 0, "maxAgentCalls": 3 },
-  "partner": "https://mesh.warheatmap.app/::mesh_bulletin" }
+  "partner": "https://mesh.warheatmap.com/::mesh_bulletin" }

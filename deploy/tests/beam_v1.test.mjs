@@ -13,7 +13,7 @@ const rows = [
   { ...base, id: "aaaaaaaaaaaaaaaaaaaaaaa6", title: "Merged dup", region: "Ukraine", country: "Ukraine", merged_into: "x", event_date: "2026-12-24T08:00:00Z" },
 ];
 for (let i = 0; i < 40; i++) rows.push({ ...base, id: "bbbbbbbbbbbbbbbbbbbbbb" + String(i).padStart(2, "0"), title: "Filler " + i, region: "Sahel", country: "Mali", event_date: "2026-12-23T08:00:00Z" });
-const call = async (path, method = "GET") => { const r = await handleBeam(new Request("https://beam.warheatmap.app" + path, { method }), { waitUntil() {} }, NOW, async () => rows); return { status: r.status, h: r.headers, body: r.status === 204 ? null : await r.json() }; };
+const call = async (path, method = "GET") => { const r = await handleBeam(new Request("https://beam.warheatmap.com" + path, { method }), { waitUntil() {} }, NOW, async () => rows); return { status: r.status, h: r.headers, body: r.status === 204 ? null : await r.json() }; };
 
 test("events: allowlist keys only, no coordinates or raw text anywhere", async () => {
   const { status, body } = await call("/beam/v1/events");

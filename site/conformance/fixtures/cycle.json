@@ -1,3 +1,3 @@
 { "_fixture": "CYCLE: Beam calls mesh_bulletin, and mesh_bulletin tries to call Beam back. The runtime must stop the loop before any call.",
-  "chain": [ ["https://beam.warheatmap.app/", "beam"], ["https://mesh.warheatmap.app/", "mesh_bulletin"] ],
-  "next": ["https://beam.warheatmap.app/", "beam"] }
+  "chain": [ ["https://beam.warheatmap.com/", "beam"], ["https://mesh.warheatmap.com/", "mesh_bulletin"] ],
+  "next": ["https://beam.warheatmap.com/", "beam"] }
