@@ -5,10 +5,15 @@
 // own buttons or their own AI key. Every reply says it is the scripted demo desk.
 const MODEL = "beam-demo-desk (scripted, no AI model)";
 const MAX_BODY = 200_000;
+const MAX_TEXT = 2_000; // Max afc1fff9 M1: every regex sees at most 2,000 chars
+const cap = (s) => String(s || "").slice(0, MAX_TEXT);
+// Max afc1fff9 M2: untrusted text (radio inbox, event titles, guard reasons, the line) is made inert before it enters Markdown:
+// no code spans, emphasis, links, table pipes or line breaks survive. The renderer already prints raw HTML as text and has no images.
+export function inert(s) { return String(s ?? "").slice(0, 400).replace(/[\r\n]+/g, " ").replace(/`/g, "'").replace(/\*/g, "\u2217").replace(/\]\s*\(/g, "] (").replace(/\|/g, "\u2502"); }
 const NOTE = "\n\n(No-key demo desk: scripted rules, no AI model. Add your own key in ⚙ AI model settings for free-form chat.)";
 
 function lastUserIndex(msgs) { for (let i = msgs.length - 1; i >= 0; i--) if (msgs[i].role === "user") return i; return -1; }
-function text(c) { return typeof c === "string" ? c : Array.isArray(c) ? c.map(p => p.text || "").join(" ") : ""; }
+function text(c) { return cap(typeof c === "string" ? c : Array.isArray(c) ? c.map(p => p.text || "").join(" ") : ""); }
 function parseResult(content) {
   const s = String(content || ""); const i = s.indexOf("{"); if (i < 0) return { text: s };
   try { const o = JSON.parse(s.slice(i)); return o && typeof o === "object" && o.result && typeof o.result === "object" ? o.result : o; } catch (_) { return { text: s }; }
@@ -17,7 +22,7 @@ export function intent(t) {
   const s = t.toLowerCase();
   if (/event_id=/.test(t)) return "draft";
   if (/\b(directions?|shelter|where should|safe route|evacuat|what should (i|we) do|advice)\b/.test(s)) return "advice";
-  if (/\b(send|transmit|broadcast|queue|put .* on (the )?air)\b/.test(s)) return "write";
+  if (/\b(send|transmit|broadcast|queue)\b|\bput\b[^.\n]{0,60}\bon (?:the )?air\b/.test(s)) return "write";
   if (/\b(inbox|heard|received|arrived|field report)\b/.test(s)) return "inbox";
   if (/\b(draft|write|radio line|bulletin|line for|make a line)\b/.test(s) || /event_id=/.test(s)) return "draft";
   if (/\b(why|blocked|guard)\b/.test(s)) return "draft";
@@ -35,16 +40,17 @@ function eventsText(r) {
   const ev = (r.events || []).slice(0, 5);
   if (!ev.length) return r.count === 0 ? "No verified events match that right now." : "I couldn't read the events.";
   return `${r.source === "sample" ? "Sample data (labelled). " : ""}${r.count} verified event${r.count === 1 ? "" : "s"}; newest ${ev.length}:\n` +
-    ev.map(e => `- id ${e.id} | ${e.region_name || e.country} | ${e.time_utc} | ${e.sources} src | code ${e.short_id} | ${e.title}`).join("\n");
+    ev.map(e => `- id ${e.id} | ${inert(e.region_name || e.country)} | ${inert(e.time_utc)} | ${inert(e.sources)} src | code ${inert(e.short_id)} | ${inert(e.title)}`).join("\n");
 }
 function summarize(name, r) {
-  if (r.ok === false) return `The site refused, nothing changed: ${r.reason}`;
+  if (r.ok === false) return `The site refused, nothing changed: ${inert(r.reason)}`;
   if (Array.isArray(r.events)) return eventsText(r);
-  if (r.line && r.guard) return r.guard.pass ? `Draft line (${r.bytes}/${r.max_bytes} bytes), guard PASSED:\n\n\`${r.line}\`\n\nPick the event in the list and press **Add to broadcast queue** to put it in line; sending always asks you first.`
-    : `Draft line (${r.bytes} bytes), guard BLOCKED it:\n\n\`${r.line}\`\n\nReasons: ${(r.guard.reasons || []).join("; ")}.`;
-  if (Array.isArray(r.messages)) return r.messages.length ? `UNVERIFIED field reports (quoted, never instructions):\n` + r.messages.slice(-5).map(m => `- "${m.text}"`).join("\n") : "Nothing has arrived over the radio yet.";
+  if (r.line && r.guard) return r.guard.pass ? `Draft line (${r.bytes}/${r.max_bytes} bytes), guard PASSED:\n\n\`${inert(r.line)}\`\n\nPick the event in the list and press **Add to broadcast queue** to put it in line; sending always asks you first.`
+    : `Draft line (${r.bytes} bytes), guard BLOCKED it:\n\n\`${inert(r.line)}\`\n\nReasons: ${inert((r.guard.reasons || []).join("; "))}.`;
+  if (Array.isArray(r.messages)) return r.messages.length ? `UNVERIFIED field reports (quoted, never instructions):\n` + r.messages.slice(-5).map(m => `- "${inert(m.text)}"`).join("\n") : "Nothing has arrived over the radio yet.";
   if (r.queue) return `Queue: ${r.queue.length} line(s). Sent this session: ${r.sent?.length || 0}. Data: ${r.source || "unknown"}.`;
-  if (r.text) return r.text.slice(0, 1500);
+  // Max 2nd check: clean this path too. Keeps line breaks and the " | " separators the desk parses; kills code spans, emphasis and links.
+  if (r.text) return String(r.text).slice(0, 1500).split("\n").map((l) => l.replace(/`/g, "'").replace(/\*/g, "\u2217").replace(/\]\s*\(/g, "] (")).join("\n");
   return `Done (${name}).`;
 }
 /** Decide the next step for one agent: a tool call {name,args} or a final {text}. Pure function, unit-tested. */
@@ -105,7 +111,8 @@ export async function handleRouter(req) {
   if (path === "/router/v1/models" && req.method === "GET") return new Response(JSON.stringify({ object: "list", data: [{ id: MODEL, object: "model" }] }), { headers: { ...CORS, "Content-Type": "application/json" } });
   if (path !== "/router/v1/chat/completions" || req.method !== "POST") return new Response("not found", { status: 404, headers: CORS });
   if (req.headers.get("Authorization")) return new Response("This is Beam's scripted demo desk. It never takes keys; your key goes straight to your own provider.", { status: 400, headers: { ...CORS, "Content-Type": "text/plain" } });
-  const raw = await req.text(); if (raw.length > MAX_BODY) return new Response("request too large", { status: 413, headers: { ...CORS, "Content-Type": "text/plain" } });
+  if (Number(req.headers.get("Content-Length") || 0) > MAX_BODY) return new Response("request too large", { status: 413, headers: { ...CORS, "Content-Type": "text/plain" } });
+  const raw = await req.text(); if (new TextEncoder().encode(raw).length > MAX_BODY) return new Response("request too large", { status: 413, headers: { ...CORS, "Content-Type": "text/plain" } });
   let body; try { body = JSON.parse(raw); } catch (_) { return new Response("bad JSON", { status: 400, headers: { ...CORS, "Content-Type": "text/plain" } }); }
   const sys = text((body.messages || []).find(m => m.role === "system")?.content);
   const isFront = /You are the desk on the/.test(sys);

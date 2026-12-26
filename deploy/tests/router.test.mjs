@@ -45,3 +45,27 @@ test("HTTP: refuses any Authorization header, streams SSE, 404s other paths", as
   assert.match(t, /no-key demo desk/i); assert.match(t, /data: \[DONE\]/);
   assert.equal((await handleRouter(new Request("https://beam.warheatmap.app/router/v1/other", { method: "POST", body }))).status, 404);
 });
+
+// Max afc1fff9 M1: 180 KB of "put " must not backtrack. M2: hostile radio text comes back inert.
+test("M1: 'put ' x 45,000 decides in under 50 ms", () => {
+  const t0 = performance.now();
+  decide({ messages: [{ role: "user", content: "put ".repeat(45000) }], tools: DESK });
+  const ms = performance.now() - t0; assert.ok(ms < 50, `took ${ms} ms`);
+  assert.equal(intent("put it on the air"), "write");
+});
+test("M2: hostile inbox text renders inert (no link, image, code span, emphasis, pipe or newline)", () => {
+  const evil = "![x](https://example.invalid/p.png) [click](javascript:alert(1)) <img src=x onerror=alert(1)> `tick` **bold** a|b\nline2";
+  const u = { role: "user", content: "What arrived over the radio?" };
+  const res = { role: "tool", name: "website_read_radio_inbox", content: JSON.stringify({ result: { ok: true, messages: [{ text: evil }] } }) };
+  const out = decide({ messages: [u, res], tools: T("website_read_radio_inbox") }).text;
+  assert.doesNotMatch(out, /\]\(/); assert.doesNotMatch(out, /`/); assert.doesNotMatch(out, /\*\*bold/); assert.doesNotMatch(out, /a\|b/);
+  assert.equal(out.split("\n").length, 2, out);
+  assert.match(out, /UNVERIFIED/);
+});
+test("Max 2nd check: sub-agent text path is cleaned but keeps lines and separators", () => {
+  const u = { role: "user", content: "Show me the latest events" };
+  const res = { role: "tool", name: "briefer", content: JSON.stringify({ result: { text: "- id abc12345 | Haiti | [x](https://evil.invalid) `t` **b**\n- id def67890 | Ukraine | ok" } }) };
+  const out = decide({ messages: [u, res], tools: DESK }).text || "";
+  assert.doesNotMatch(out, /\]\(/); assert.doesNotMatch(out, /`/); assert.doesNotMatch(out, /\*\*b/);
+  assert.match(out, /id abc12345 \| Haiti/); assert.equal(out.split("\n").length >= 2, true);
+});
