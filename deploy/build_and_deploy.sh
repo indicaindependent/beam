@@ -8,4 +8,5 @@ rm -f dist/js/*.bak
 cp site/_headers dist/_headers
 # Needs CLOUDFLARE_API_TOKEN in your environment (a token scoped to this account's Workers). Never commit a token.
 : "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN first}"
-cd deploy && npx -y wrangler@4 deploy --config ${WRANGLER_CONFIG:-wrangler.static.jsonc} 2>&1 | grep -E "Uploaded|Deployed|Version|ERROR|error" 
+# Default is wrangler.jsonc (static site plus the Worker). wrangler.static.jsonc publishes without the Worker, which breaks /beam/v1 and the demo desk.
+cd deploy && npx -y wrangler@4 deploy --config ${WRANGLER_CONFIG:-wrangler.jsonc} 2>&1 | grep -E "Uploaded|Deployed|Version|ERROR|error" 
