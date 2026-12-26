@@ -14,3 +14,4 @@ ol{padding-left:1.3em}
 .tnote{font-size:10pt;margin-top:.8em;border-top:1px solid #000;padding-top:.3em}
 [dir=rtl] ol{padding-left:0;padding-right:1.3em}
 [dir=rtl] .last{flex-direction:row}
+@media print{body{font-size:12.5pt;line-height:1.28}h1{font-size:18pt}h2{font-size:13.5pt;margin:.45em 0 .1em}.box{margin:.4em 0;padding:.35em .6em}.qr img{width:3.2cm;height:3.2cm}@page{margin:1.2cm}}

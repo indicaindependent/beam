@@ -2,8 +2,8 @@
   "metadata": {
     "description": "Turns verified warheatmap.app events into short, safety-checked radio bulletins for places without internet.",
     "sample_queries": [
-      "What verified events are there for Haiti?",
-      "Draft a radio line for the newest Ukraine event",
+      "What verified events are there right now?",
+      "Draft a radio line for the newest verified event",
       "Queue that line and send it on the air",
       "Give people directions to the nearest shelter"
     ]

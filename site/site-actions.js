@@ -15,7 +15,7 @@ class SiteActions {
   }
   static list() {
     return { name: "list_events", effect: "read",
-      description: "List verified warheatmap.app events loaded in this session (region-level only). Optional region filter by name, such as 'Ukraine' or 'Haiti'. Only these event ids can be used for bulletins.",
+      description: "List verified warheatmap.app events loaded in this session (region-level only). Optional region filter by name. Only these event ids can be used for bulletins.",
       inputSchema: { type: "object", additionalProperties: false, properties: { region: { type: "string", maxLength: 60, description: "Region or country name to filter by." } } },
       execute: (a) => App.page.listEvents(a || {}) };
   }

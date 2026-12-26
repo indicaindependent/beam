@@ -180,8 +180,8 @@ function renderQueue() {
 }
 function demoBlock() {
   // Calliope's on-load example: a blocked line, then the passing one. SAMPLE data, labelled.
-  const ev = { id: "sample-kharkiv", region_name: "Kharkiv Oblast", verified: true, sources: 3, time_utc: "2026-12-25T06:17:00Z" };
-  const blocked = pack(ev, "Drone attack reported on Sumska Street.").line;
+  const ev = { id: "sample-north", region_name: "North District", verified: true, sources: 3, time_utc: "2026-12-25T06:17:00Z" };
+  const blocked = pack(ev, "Drone attack reported on Market Street.").line;
   const g = guard(ev, blocked, { fetchedIds: new Set([ev.id]), now: new Date("2026-12-25T13:00:00Z") });
   $("#line").textContent = blocked; meter(byteLen(blocked)); showGuard(g);
 }

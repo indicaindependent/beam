@@ -93,7 +93,7 @@ export function decide(body) {
     if (!got("website_get_beam_state")) return { call: "website_get_beam_state", args: {} };
     return { text: summarize("website_get_beam_state", got("website_get_beam_state").r) };
   }
-  return { text: "I'm Beam's no-key demo desk. Try: **What verified events are there for Ukraine?**, **Draft a radio line for the newest Haiti event**, or **What arrived over the radio?**" };
+  return { text: "I'm Beam's no-key demo desk. Try: **What verified events are there right now?**, **Draft a radio line for the newest verified event**, or **What arrived over the radio?**" };
 }
 function sse(step, isFront) {
   const id = "beam-" + crypto.randomUUID(); const enc = new TextEncoder(); const created = Math.floor(Date.now() / 1000);
